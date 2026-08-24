@@ -1,0 +1,25 @@
+# The Ainova Systems Intelligence Registry.
+#
+# Maps an Intelligence Package name to the git repository (and the path inside
+# it) the package lives in. The intelligence CLI reads this file when a scope
+# is bound to this repository:
+#
+#   intelligence registry add @ainova-systems https://github.com/ainova-systems/intelligence-registry.git
+#   intelligence add @ainova-systems/core
+#
+# An index is needed exactly when a package name is not a repository of its own
+# — as here, where one repo holds several packages. A name absent from every
+# index still resolves by convention: @org/name -> github.com/org/name.
+#
+# Versions are NOT listed here: they are the source repository's git tags
+# (x.y.z, optional `v` prefix), resolved against the range in a project's
+# manifest and pinned in its intelligence.lock.
+packages:
+  "@ainova-systems/core":
+    url: "https://github.com/ainova-systems/intelligence-dev-packs.git"
+    path: "packs/core"
+    description: "Engineering discipline for AI-first development: context engineering, artifact-derived status, review and diagnosis loops."
+  "@ainova-systems/spec":
+    url: "https://github.com/ainova-systems/intelligence-dev-packs.git"
+    path: "packs/spec"
+    description: "Spec-driven delivery: specifications, decision records, sliced execution."
