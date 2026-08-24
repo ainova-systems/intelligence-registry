@@ -15,6 +15,10 @@
 # (x.y.z, optional `v` prefix), resolved against the range in a project's
 # manifest and pinned in its intelligence.lock.
 packages:
+  "@ainova-systems/sync":
+    url: "https://github.com/ainova-systems/intelligence-sync.git"
+    path: "intelligence/sync"
+    description: "The engine's own content: authoring rule, engine agents and the intelligence-* meta-skills. Auto-installed by init; pinned to the engine version."
   "@ainova-systems/core":
     url: "https://github.com/ainova-systems/intelligence-dev-packs.git"
     path: "packs/core"
