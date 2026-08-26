@@ -1,23 +1,34 @@
 # The Ainova Systems Intelligence Registry.
 #
 # Maps an Intelligence Package name to the git repository (and the path inside
-# it) the package lives in. The intelligence CLI reads this file when a scope
-# is bound to this repository:
+# it) the package lives in. A registry is nothing more than a Git repo with an
+# `index.yaml` at its root.
 #
-#   intelligence registry add @ainova-systems https://github.com/ainova-systems/intelligence-registry.git
-#   intelligence add @ainova-systems/core
+# The intelligence CLI reads this file for projects that TRUST it — that is,
+# projects listing its URL under `registries:` in their manifest. `intelligence
+# init` seeds this registry into new manifests; an existing project adds it
+# with:
+#
+#   intelligence registry add https://github.com/ainova-systems/intelligence-registry.git
+#   intelligence package add @ainova-systems/core
+#
+# Registries are consulted in the order the manifest lists them, and the first
+# one to declare a name serves it. A name that no trusted registry declares is
+# REFUSED — there is deliberately no fallback convention turning `@org/name`
+# into a GitHub URL, because that is how a stranger's repository ends up
+# installed under a name you thought you knew. Installing without a registry is
+# always an explicit source: `github:org/repo` or `git+<url>`.
 #
 # An index is needed exactly when a package name is not a repository of its own
-# — as here, where one repo holds several packages. A name absent from every
-# index still resolves by convention: @org/name -> github.com/org/name.
+# — as here, where one repo holds several packages.
 #
-# Versions are NOT listed here: they are the source repository's git tags
+# Versions are NOT listed here: they are the source repository's Git tags
 # (x.y.z, optional `v` prefix), resolved against the range in a project's
 # manifest and pinned in its intelligence.lock.
 packages:
   "@ainova-systems/sync":
-    url: "https://github.com/ainova-systems/intelligence-sync.git"
-    path: "intelligence/sync"
+    url: "https://github.com/ainova-systems/intelligence.git"
+    path: "packages/sync"
     description: "The engine's own content: authoring rule, engine agents and the intelligence-* meta-skills. Auto-installed by init; pinned to the engine version."
   "@ainova-systems/core":
     url: "https://github.com/ainova-systems/intelligence-dev-packs.git"
