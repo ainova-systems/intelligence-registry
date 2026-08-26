@@ -1,24 +1,31 @@
 # Intelligence Registry
 
-The package index for [intelligence](https://github.com/ainova-systems/intelligence-sync) — the CLI that builds, versions and distributes AI agent intelligence.
+The package index for [intelligence](https://github.com/ainova-systems/intelligence) — the CLI that builds, versions and distributes AI agent intelligence.
 
 ```bash
 npm install -g @ainova-systems/intelligence
 intelligence add @ainova-systems/core
 ```
 
-`@ainova-systems/*` resolves through the copy of this index bundled with the CLI, so nothing here needs to be configured to install those packages. Bind the scope explicitly to always read the newest index straight from this repository:
+`intelligence init` seeds this registry into a new project's manifest, so a fresh project already trusts it and the command above just works. An existing project adds it once:
 
 ```bash
-intelligence registry add @ainova-systems https://github.com/ainova-systems/intelligence-registry.git
+intelligence registry add https://github.com/ainova-systems/intelligence-registry.git
 ```
 
 ## Packages
 
 | Package | Contents |
 |---|---|
+| `@ainova-systems/sync` | The engine's own content — the authoring rule, both engine agents and the `intelligence-*` meta-skills. Installed by `init`, pinned to the CLI's engine |
 | `@ainova-systems/core` | Engineering discipline for AI-first development — context engineering, artifact-derived status, review and diagnosis loops |
 | `@ainova-systems/spec` | Spec-driven delivery — specifications, decision records, sliced execution |
+
+## How resolution works
+
+A project's `registries:` block is a **trust list**, and it is the only way a name resolves. Registries are consulted in the order listed; the first to declare a name serves it. A name that no trusted registry declares is refused — there is no fallback that turns `@org/name` into a github url, because that is how a stranger's repository ends up installed under a name you thought you knew. Installing without a registry is always an explicit source: `github:org/repo` or `git+<url>`.
+
+Versions are not listed here. They are each source repository's `x.y.z` git tags, resolved against the range in your manifest and pinned in `intelligence.lock` by url, path, tag and commit sha.
 
 ## Running your own registry
 
@@ -31,4 +38,4 @@ packages:
     path: "packs/backend"      # omit when the repository *is* the package
 ```
 
-Bind it once per organization — `intelligence registry add @acme <repo-url>` — and every `intelligence add @acme/<name>` resolves through it. Access control is your git host's: a private registry is a private repository, and the CLI reaches it with the credentials git already has. Package versions come from each source repository's `x.y.z` tags.
+Add it once per project — `intelligence registry add <repo-url>` — and every `intelligence add @acme/<name>` resolves through it. Access control is your git host's: a private registry is a private repository, and the CLI reaches it with the credentials git already has.
