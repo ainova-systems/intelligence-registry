@@ -4,7 +4,7 @@ The package index for [intelligence](https://github.com/ainova-systems/intellige
 
 ```bash
 npm install -g @ainova-systems/intelligence
-intelligence add @ainova-systems/core
+intelligence package add @ainova-systems/core
 ```
 
 `intelligence init` seeds this registry into a new project's manifest, so a fresh project already trusts it and the command above just works. An existing project adds it once:
@@ -38,4 +38,4 @@ packages:
     path: "packs/backend"      # omit when the repository *is* the package
 ```
 
-Add it once per project — `intelligence registry add <repo-url>` — and every `intelligence add @acme/<name>` resolves through it. Access control is your git host's: a private registry is a private repository, and the CLI reaches it with the credentials git already has.
+Add it once per project — `intelligence registry add <repo-url>` — and every `intelligence package add @acme/<name>` resolves through it. Access control is your git host's: a private registry is a private repository, and the CLI reaches it with the credentials git already has.

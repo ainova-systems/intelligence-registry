@@ -10,7 +10,7 @@
 # with:
 #
 #   intelligence registry add https://github.com/ainova-systems/intelligence-registry.git
-#   intelligence add @ainova-systems/core
+#   intelligence package add @ainova-systems/core
 #
 # Registries are consulted in the order the manifest lists them, and the first
 # one to declare a name serves it. A name that no trusted registry declares is
