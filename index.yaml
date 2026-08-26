@@ -1,11 +1,11 @@
 # The Ainova Systems Intelligence Registry.
 #
 # Maps an Intelligence Package name to the git repository (and the path inside
-# it) the package lives in. A registry is nothing more than a git repo with an
+# it) the package lives in. A registry is nothing more than a Git repo with an
 # `index.yaml` at its root.
 #
 # The intelligence CLI reads this file for projects that TRUST it — that is,
-# projects listing its url under `registries:` in their manifest. `intelligence
+# projects listing its URL under `registries:` in their manifest. `intelligence
 # init` seeds this registry into new manifests; an existing project adds it
 # with:
 #
@@ -15,14 +15,14 @@
 # Registries are consulted in the order the manifest lists them, and the first
 # one to declare a name serves it. A name that no trusted registry declares is
 # REFUSED — there is deliberately no fallback convention turning `@org/name`
-# into a github url, because that is how a stranger's repository ends up
+# into a GitHub URL, because that is how a stranger's repository ends up
 # installed under a name you thought you knew. Installing without a registry is
 # always an explicit source: `github:org/repo` or `git+<url>`.
 #
 # An index is needed exactly when a package name is not a repository of its own
 # — as here, where one repo holds several packages.
 #
-# Versions are NOT listed here: they are the source repository's git tags
+# Versions are NOT listed here: they are the source repository's Git tags
 # (x.y.z, optional `v` prefix), resolved against the range in a project's
 # manifest and pinned in its intelligence.lock.
 packages:
